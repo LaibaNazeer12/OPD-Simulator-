@@ -18,12 +18,21 @@ public class MainWindow : Window
         Width = 1300; Height = 820; Background = Ui.PageBg;
         views = new UIElement[] { new SimulationView(), new CalculatorView(), new AnalysisView(data) };
 
-        // top bar
         var top = new Border
+{
+    Background = Ui.Dark,
+    Padding = new Thickness(20, 10, 20, 10),
+    Child = new StackPanel
+    {
+        Orientation = Orientation.Horizontal,
+        Children =
         {
-            Background = Ui.Dark, Padding = new Thickness(20, 10, 20, 10),
-            Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { Ui.Text("Queue Analysis Studio", 16, true, Brushes.White), Ui.Text("   Queue Simulation Dashboard", 12, false, Brushes.LightGray) } }
-        };
+            Ui.Text("NICVD OPD", 18, true, Brushes.White),
+            Ui.Text("   Group 1   ", 13, true, Brushes.LightGray),
+            Ui.Text("Queue Simulator Dashboard", 12, false, Brushes.LightGray)
+        }
+    }
+};
 
         // side panel: tools
         var side = new StackPanel { Margin = new Thickness(14) };
